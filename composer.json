@@ -16,12 +16,12 @@
         "symfony/config": "^8.1.11",
         "symfony/dependency-injection": "^8.1.11",
         "symfony/http-foundation": "^8.1.11",
-        "symfony/http-kernel": "^8.1.11",
+        "symfony/http-kernel": "^8.1.12",
         "symfony/twig-bridge": "^8.1",
         "symfony/twig-bundle": "^8.1",
-        "sympress/framework-bundle": "^1.0.7",
+        "sympress/framework-bundle": "^1.0.13",
         "sympress/kernel": "^1.1.10",
-        "twig/twig": "^3.22"
+        "twig/twig": "^3.31.1"
     },
     "require-dev": {
         "brain/monkey": "^2.6",
