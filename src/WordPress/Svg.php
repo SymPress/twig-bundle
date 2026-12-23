@@ -200,7 +200,11 @@ final class Svg
 
     private static function allows(string $name, string $value): bool
     {
-        if (!in_array($name, self::ATTRIBUTES, true) && !preg_match('/^aria-[a-z]+$/', $name)) {
+        // Labels are text that no browser reads as CSS, e.g. "AC\DC".
+        if (preg_match('/^aria-[a-z]+$/', $name)) {
+            return true;
+        }
+        if (!in_array($name, self::ATTRIBUTES, true)) {
             return false;
         }
         if ($name === 'href' || $name === 'xlink:href') {

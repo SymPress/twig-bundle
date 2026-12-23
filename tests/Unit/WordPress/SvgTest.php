@@ -248,6 +248,17 @@ final class SvgTest extends WordPressTestCase
         Svg::inline('icons/menu', ['onclick' => 'alert(1)']);
     }
 
+    public function testLabelsMayContainAnyText(): void
+    {
+        $this->file('parent/icons/band.svg', '<svg xmlns="http://www.w3.org/2000/svg" aria-label="C:\\Music url(x)"/>');
+
+        self::assertStringContainsString('aria-label="C:\\Music url(x)"', (string) Svg::inline('icons/band'));
+        self::assertStringContainsString(
+            'aria-label="AC\\DC &lt;expression(1)&gt; &quot;Live&quot;"',
+            (string) Svg::inline('icons/band', ['aria-label' => 'AC\\DC <expression(1)> "Live"']),
+        );
+    }
+
     public function testUnnamedIconsAreHiddenFromAssistiveTechnology(): void
     {
         $this->file('parent/icons/plain.svg', '<svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0"/></svg>');
