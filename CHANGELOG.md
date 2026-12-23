@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 where applicable.
 
+## 1.3.6 — 2026-12-23
+
+- Accept any text in `aria-*` attributes of inline SVGs. A label with a backslash or a CSS function name such as `url(` was removed from the file or refused in the template.
+
 ## 1.3.5 — 2026-12-23
 
 - Require Twig 3.32.1 for its December 21 security advisories.
