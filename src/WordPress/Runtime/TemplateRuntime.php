@@ -142,7 +142,7 @@ final class TemplateRuntime
         if ($name === '') {
             throw new \InvalidArgumentException('Action name must not be empty.');
         }
-        return Html::capture(static fn () => do_action($name, ...$args));
+        return Html::capture(static fn () => do_action($name, ...array_values($args)));
     }
 
     #[AsTwigFunction('sprintf')]
@@ -184,7 +184,7 @@ final class TemplateRuntime
     #[AsTwigFilter('size_format')]
     public function size(int|float|string|null $bytes, int $decimals = 0): string
     {
-        return $bytes === null ? '' : (string) size_format(is_float($bytes) ? (int) $bytes : $bytes, $decimals);
+        return is_numeric($bytes) ? (string) size_format(is_float($bytes) ? (int) $bytes : $bytes, $decimals) : '';
     }
 
     #[AsTwigFilter('date')]
