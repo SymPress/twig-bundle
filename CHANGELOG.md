@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 where applicable.
 
+## 1.3.7 — 2026-12-23
+
+- Return an empty string when `size_format` gets a value that is not a number, and pass arguments of `action()` by position only, as `do_action()` requires.
+
 ## 1.3.6 — 2026-12-23
 
 - Accept any text in `aria-*` attributes of inline SVGs. A label with a backslash or a CSS function name such as `url(` was removed from the file or refused in the template.
