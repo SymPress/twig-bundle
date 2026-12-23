@@ -6,3 +6,9 @@ parameters:
         - tests/Fixtures
     scanFiles:
         - vendor/autoload.php
+    ignoreErrors:
+        # Twig templates supply these texts, so PHP never sees them as literals. Older WordPress stubs do not report this.
+        -
+            message: '#expects literal-string, string given\.$#'
+            path: src/WordPress/Runtime/TranslationRuntime.php
+            reportUnmatched: false
